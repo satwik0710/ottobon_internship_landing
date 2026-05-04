@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #C6993F;
+  --color-brand-black: #080808;
+  --color-brand-teal: #0F1A1A;
+  --color-brand-ivory: #F0EAD6;
+  --color-brand-muted: #888880;
+
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Outfit", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-brand-black);
+    color: var(--color-brand-ivory);
+  }
+
+  body {
+    @apply font-sans antialiased overflow-x-hidden p-0 m-0;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080808;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C6993F;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #e5b34e;
+  }
+}
+
+@layer components {
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .gold-glow {
+    background: radial-gradient(circle at center, rgba(198, 153, 63, 0.15) 0%, transparent 70%);
+  }
+
+  .btn-gold {
+    @apply bg-brand-gold text-black px-8 py-3 rounded-[2px] font-medium transition-all duration-300 relative overflow-hidden;
+  }
+
+  .btn-gold::before {
+    content: '';
+    @apply absolute top-0 -left-full w-full h-full bg-white/20 skew-x-[-25deg] transition-all duration-500;
+  }
+
+  .btn-gold:hover::before {
+    @apply left-full;
+  }
+
+  .btn-outline {
+    @apply border border-brand-gold text-brand-ivory px-8 py-3 rounded-[2px] font-medium transition-all duration-300 hover:bg-brand-gold hover:text-black;
+  }
+
+  .section-padding {
+    @apply py-32 px-6 md:px-12 lg:px-24;
+  }
+
+  .display-title {
+    @apply font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.9] tracking-tight;
+  }
+
+  .vertical-rl {
+    writing-mode: vertical-rl;
+  }
+
+  .italic-ligatures {
+    font-feature-settings: "liga" 1, "dlig" 1, "smcp" 1;
+  }
+}
